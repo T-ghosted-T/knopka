@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Ei Chuvak Meme</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Кнопка занимает всю картинку и прозрачная */
+  #playBtn {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  #playBtn img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- Кнопка в виде картинки -->
+<button id="playBtn">
+  <img src="Screenshot_20251118_214217_Samsung Internet.jpg" alt="meme">
+</button>
+
+<audio id="audio" src="ei-chuvak.mp3" preload="auto"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const btn = document.getElementById("playBtn");
+
+btn.addEventListener("click", () => {
+  audio.volume = 1.0;
+  audio.play();
+  // Убираем кнопку после нажатия, чтобы оставить только картинку
+  btn.style.pointerEvents = "none"; // больше кликов не принимает
+});
+</script>
+
+</body>
+</html>
